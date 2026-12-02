@@ -16,6 +16,7 @@
         <a href="{{ url_for('contact') }}">Contact</a>
         {% if current_user.is_authenticated %}
             <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
             <a href="{{ url_for('logout') }}">Logout</a>
         {% else %}
             <a href="{{ url_for('login') }}">Login</a>
@@ -25,15 +26,16 @@
     <main>
         {% with messages = get_flashed_messages() %}
             {% if messages %}
-                <!-- Style Flash Messages in Red -->
                 {% for msg in messages %}
                     <p style="color: red;">{{ msg }}</p>
                 {% endfor %}
             {% endif %}
         {% endwith %}
+        {% if current_user.is_authenticated %}
+            <p>Welcome, {{ current_user.display_name or current_user.email }} (Role: <strong>{{ current_user.role }}</strong>)</p>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
-    <!-- Add Footer to Base Template -->
     <footer style="text-align:center; padding: 10px;">© 2025 Flask Activity</footer>
 </body>
 </html>
